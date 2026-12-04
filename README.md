@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/github/license/1322monitors/social-trading-signals?style=flat-square&color=blue)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/1322monitors/social-trading-signals?style=flat-square)](https://github.com/1322monitors/social-trading-signals/commits) [![CI](https://github.com/1322monitors/social-trading-signals/actions/workflows/ci.yml/badge.svg)](https://github.com/1322monitors/social-trading-signals/actions/workflows/ci.yml) [![Built for 1322.io](https://img.shields.io/badge/built%20for-1322.io-3b82f6?style=flat-square)](https://1322.io) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](https://github.com/1322monitors/social-trading-signals/pulls)
 
-Pipe real-time social posts into your trading bot: a small Python harness that opens one 1322 WebSocket per source you trade (X (Twitter), Truth Social and Binance Square), runs them side by side with `asyncio.gather`, and hands each post to your strategy function as it lands. Each source has its own WebSocket feed and key, managed in one dashboard. Typical delivery: X 150-250ms (selected X Ultimate accounts around 100ms on average), Truth Social 150-250ms, Binance Square under a second. Binance Square posts carry their coin pairs and a bullish/bearish tendency when the post has them. Maintained by the 1322 team.
+Pipe real-time social posts into your trading bot: a small Python harness that opens one 1322 WebSocket per source you trade (X (Twitter), Truth Social and Binance Square), runs them side by side with `asyncio.gather`, and hands each post to your strategy function as it lands. Each source has its own WebSocket feed and key, managed in one dashboard. Delivery, clocked to arrival on each WebSocket: X 150-250ms from publication on X, measured daily (selected X Ultimate accounts ~100ms average, measured); Truth Social regular lanes 150-250ms, with the @realDonaldTrump and @WhiteHouse priority lanes ~50ms average from the moment a post goes public; Binance Square sub-second from the moment a post goes public. Binance Square posts carry their coin pairs and a bullish/bearish tendency when the post has them. Maintained by the 1322 team.
 
 Your bot is only as fast as its slowest input. A persistent WebSocket pushes each post to you as it lands, so a signal-driven strategy reacts in the time it takes to deliver, not on a timer.
 
@@ -168,6 +168,12 @@ Replace the `on_signal()` body with your strategy: match tickers or contract add
 ## Plans
 
 X starts at $250/month for 100 accounts, WebSocket included. Truth Social starts at $300/month, with WebSocket +$150/month. Binance Square starts at $300/month, with WebSocket +$100/month. Each additional platform bought in the same checkout is $50/month off. Every plan: https://1322.io/pricing
+
+The official routes, for contrast:
+
+- X: the Activity API bills per event delivered, so its cost follows how often the tracked accounts post (prices: https://1322.io/blog/twitter-api-pricing). X Starter on 1322 is a flat $250/month for 100 accounts, WebSocket included.
+- Truth Social: no Truth API contract is needed. Trump Media's interim CEO said Truth API contracts generally run $60,000-$100,000 a month (CBS News); 1322 tracks any public Truth Social account from $300 a month.
+- Binance Square: the Square OpenAPI is publish-only (your own creator account, up to 100 posts and 400 uploads a day) and does not read, list or search posts; 1322 streams any tracked creator from $300 a month.
 
 A one-day evaluation is available on request, reviewed by the team, no card: https://1322.io/trial
 
