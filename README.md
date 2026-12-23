@@ -29,7 +29,7 @@ Set only the sources you trade: a source without its env vars is skipped.
 | Truth Social | `wss://truth.1322.io/{ws_path}?key={ws_key}` | `TRUTH_WS_PATH`, `TRUTH_WS_KEY` | WS key in the query |
 | Binance Square | `wss://binance.1322.io/{ws_path}?key={ws_key}` | `BINANCE_WS_PATH`, `BINANCE_WS_KEY` | WS key in the query |
 
-Keys and paths are on the API access page in your dashboard; for Truth Social and Binance Square its Copy URL button gives the complete WebSocket URL. Run the bot on your server: your keys are private, and the APIs are not built for browser (CORS) requests.
+The X keys are on the API access page in your dashboard. For Truth Social and Binance Square, Copy URL on the Workspace page gives the complete WebSocket URL, with `ws_path` and the WS key in it; the API key is refused on those two sockets. Binance Square also returns both from `GET https://binance.1322.io/v1/ws/status`. Run the bot on your server: your keys are private, and the APIs are not built for browser (CORS) requests.
 
 Output for the documented example frames:
 
